@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prime Mobile Store & Accessories</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+.brand{display:flex;align-items:center;gap:10px}.brand img{width:48px;height:48px;object-fit:contain;border-radius:10px}.brand .logo{white-space:nowrap}
+body{background:#070b12;color:#fff}
+header{position:sticky;top:0;z-index:20;background:#0c121cdd;backdrop-filter:blur(12px);border-bottom:1px solid #243044;padding:15px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.logo{font-size:21px;font-weight:800;color:#38bdf8}.logo span{color:#fff}
+nav a{color:#cbd5e1;text-decoration:none;margin:0 8px;font-size:14px}
+nav a:hover{color:#38bdf8}
+.hero{padding:75px 6%;text-align:center;background:radial-gradient(circle at 20% 20%,#123d55,transparent 35%),radial-gradient(circle at 80% 80%,#1d2455,transparent 35%)}
+.hero-logo{width:150px;height:150px;object-fit:contain;border-radius:24px;margin-bottom:18px;box-shadow:0 15px 45px #0008}.hero h1{font-size:clamp(40px,8vw,76px);margin-bottom:12px}.hero h1 span{color:#38bdf8}
+.hero p{max-width:650px;margin:auto;color:#aeb9c9;line-height:1.7}
+.btn{display:inline-block;border:0;border-radius:10px;padding:12px 18px;background:#38bdf8;color:#031018;font-weight:800;cursor:pointer;text-decoration:none}
+.hero .btn{margin-top:25px;border-radius:28px}
+.controls{padding:25px 6%;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+input,select{background:#111927;color:#fff;border:1px solid #2b394e;border-radius:10px;padding:12px;outline:none}
+#search{width:min(600px,100%)}
+.categories{text-align:center;padding:0 6% 25px}.filter{border:1px solid #334155;background:#111927;color:#fff;border-radius:22px;padding:9px 16px;margin:4px;cursor:pointer}.filter.active,.filter:hover{background:#38bdf8;color:#031018}
+.products{padding:20px 6% 65px}.products h2{text-align:center;margin-bottom:25px;font-size:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:#111927;border:1px solid #243044;border-radius:18px;overflow:hidden;transition:.25s}.card:hover{transform:translateY(-5px);border-color:#38bdf8}
+.card img{width:100%;height:220px;object-fit:cover;background:#fff}.info{padding:16px}.info h3{margin-bottom:7px}.info p{color:#8fa0b5;font-size:13px;min-height:35px}.price{color:#38bdf8;font-size:20px;font-weight:800;margin:10px 0}.stock{font-size:12px;color:#86efac;margin-bottom:10px}.sold{color:#fca5a5}.actions{display:flex;gap:8px}.actions button{flex:1;padding:10px;border:0;border-radius:8px;cursor:pointer;font-weight:700}.cartBtn{background:#38bdf8}.waBtn{background:#22c55e;color:#031008}
+.social{text-align:center;padding:55px 20px;background:#0c121c}.social p{color:#8fa0b5;margin:12px 0 22px}.social a{display:inline-block;color:#fff;text-decoration:none;border:1px solid #2b394e;border-radius:24px;padding:11px 18px;margin:5px}.social a:hover{border-color:#38bdf8;color:#38bdf8}
+footer{text-align:center;padding:24px;color:#728197;font-size:13px}
+#cartPanel{position:fixed;right:0;top:0;width:min(390px,100%);height:100%;background:#0c121c;z-index:50;transform:translateX(105%);transition:.3s;padding:22px;overflow:auto;border-left:1px solid #29384d}
+#cartPanel.open{transform:translateX(0)}.cartHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.close{background:none;border:0;color:#fff;font-size:28px;cursor:pointer}.cartItem{border-bottom:1px solid #253246;padding:12px 0}.cartItem small{color:#93a4b8}.qty{display:flex;gap:8px;align-items:center;margin-top:8px}.qty button{padding:4px 9px;background:#182235;color:#fff;border:1px solid #34445a;border-radius:5px}.total{font-size:20px;font-weight:800;margin:18px 0}.checkout{width:100%;background:#22c55e;color:#031008;border:0;padding:13px;border-radius:9px;font-weight:800;cursor:pointer}
+#admin{display:none;padding:35px 6%;background:#0b111b;border-top:1px solid #253246}.adminBox{max-width:850px;margin:auto;background:#111927;padding:20px;border-radius:16px;border:1px solid #2a374a}.adminGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:15px 0}.adminList{margin-top:20px}.adminRow{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #29364a}.danger{background:#ef4444;color:#fff;border:0;border-radius:7px;padding:8px;cursor:pointer}
+@media(max-width:650px){.brand img{width:42px;height:42px}.hero-logo{width:120px;height:120px}header{flex-direction:column}nav{display:flex;flex-wrap:wrap;justify-content:center}.card img{height:200px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand"><img src="prime-logo.png" alt="Prime Mobile Store logo"><div class="logo">PRIME <span>MOBILE STORE</span></div></div>
+  <nav>
+    <a href="#home">Home</a><a href="#products">Products</a><a href="#social">Social</a>
+    <a href="javascript:openCart()">🛒 Cart (<span id="cartCount">0</span>)</a>
+    <a href="javascript:adminLogin()">Admin</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <img class="hero-logo" src="prime-logo.png" alt="Prime Mobile Store logo">
+  <h1>Prime <span>Mobile Store</span></h1>
+  <p>iPhones, smartphones and mobile accessories — browse products, check prices and order directly through WhatsApp.</p>
+  <a class="btn" href="#products">Shop Now</a>
+</section>
+
+<section class="controls">
+  <input id="search" placeholder="Search iPhone, Samsung, charger..." oninput="renderProducts()">
+</section>
+
+<div class="categories">
+  <button class="filter active" onclick="setCategory('all',this)">All</button>
+  <button class="filter" onclick="setCategory('iphone',this)">iPhone</button>
+  <button class="filter" onclick="setCategory('phone',this)">Mobile Phones</button>
+  <button class="filter" onclick="setCategory('charger',this)">Chargers</button>
+  <button class="filter" onclick="setCategory('accessory',this)">Accessories</button>
+</div>
+
+<section class="products" id="products">
+  <h2>Our Products</h2>
+  <div class="grid" id="productGrid"></div>
+</section>
+
+<section id="admin">
+  <div class="adminBox">
+    <h2>Admin Panel</h2>
+    <p style="color:#91a0b4;margin-top:7px">Products saved in this browser using local storage.</p>
+    <div class="adminGrid">
+      <input id="pName" placeholder="Product name">
+      <select id="pCat">
+        <option value="iphone">iPhone</option><option value="phone">Mobile Phone</option>
+        <option value="charger">Charger</option><option value="accessory">Accessory</option>
+      </select>
+      <input id="pPrice" type="number" placeholder="Price (PKR)">
+      <input id="pImg" placeholder="Image URL">
+      <input id="pDesc" placeholder="Short description">
+      <input id="pStock" type="number" placeholder="Stock">
+    </div>
+    <button class="btn" onclick="addProduct()">Add Product</button>
+    <div class="adminList" id="adminList"></div>
+  </div>
+</section>
+
+<section class="social" id="social">
+  <h2>Follow Prime Mobile Store</h2>
+  <p>New stock, latest prices and offers.</p>
+  <a href="https://www.facebook.com/share/19MPG23rXo/" target="_blank">Facebook</a>
+  <a href="https://www.instagram.com/rana_rauf_ilyas?igsh=eXNsYXE3ZWJ3cWc2" target="_blank">Instagram</a>
+  <a href="https://www.tiktok.com/@rana_rauf_ilyas?_r=1&_t=ZS-98ndxuCqs3M" target="_blank">TikTok</a>
+</section>
+
+<footer>© 2026 Prime Mobile Store & Accessories</footer>
+
+<aside id="cartPanel">
+  <div class="cartHead"><h2>Your Cart</h2><button class="close" onclick="closeCart()">×</button></div>
+  <div id="cartItems"></div>
+  <div class="total">Total: Rs. <span id="cartTotal">0</span></div>
+  <button class="checkout" onclick="checkoutWhatsApp()">Order Cart on WhatsApp</button>
+</aside>
+
+<script>
+const WA="923227096621";
+const defaultProducts=[
+ {id:1,name:"iPhone 15 Pro Max",cat:"iphone",price:329999,img:"https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=700&q=80",desc:"256GB premium iPhone",stock:5},
+ {id:2,name:"iPhone 14",cat:"iphone",price:219999,img:"https://images.unsplash.com/photo-1678685888221-cda773a3dcdb?auto=format&fit=crop&w=700&q=80",desc:"128GB iPhone",stock:4},
+ {id:3,name:"Samsung Galaxy",cat:"phone",price:189999,img:"https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=700&q=80",desc:"Latest Galaxy smartphone",stock:6},
+ {id:4,name:"Premium Android Phone",cat:"phone",price:99999,img:"https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=700&q=80",desc:"Modern Android smartphone",stock:8},
+ {id:5,name:"iPhone Fast Charger",cat:"charger",price:5999,img:"https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=700&q=80",desc:"USB-C fast charging adapter",stock:10},
+ {id:6,name:"Mobile Fast Charger",cat:"charger",price:2499,img:"https://images.unsplash.com/photo-1609592424984-4e2a7f4f4c8c?auto=format&fit=crop&w=700&q=80",desc:"Fast charging adapter",stock:12}
+];
+let products=JSON.parse(localStorage.getItem("primeProducts")||"null")||defaultProducts;
+let cart=JSON.parse(localStorage.getItem("primeCart")||"[]");
+let category="all";
+
+function money(n){return Number(n).toLocaleString("en-PK")}
+function save(){localStorage.setItem("primeProducts",JSON.stringify(products));localStorage.setItem("primeCart",JSON.stringify(cart))}
+function setCategory(c,b){category=c;document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderProducts()}
+function renderProducts(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const list=products.filter(p=>(category==="all"||p.cat===category)&&(p.name+" "+p.desc).toLowerCase().includes(q));
+ document.getElementById("productGrid").innerHTML=list.map(p=>`
+ <article class="card">
+  <img src="${p.img}" alt="${p.name}" onerror="this.src='https://placehold.co/700x500/111927/ffffff?text=Product'">
+  <div class="info"><h3>${p.name}</h3><p>${p.desc}</p>
+  <div class="price">Rs. ${money(p.price)}</div>
+  <div class="stock ${p.stock<=0?'sold':''}">${p.stock>0?"In stock: "+p.stock:"Out of stock"}</div>
+  <div class="actions">
+   <button class="cartBtn" onclick="addCart(${p.id})" ${p.stock<=0?"disabled":""}>Add to Cart</button>
+   <button class="waBtn" onclick="orderOne(${p.id})" ${p.stock<=0?"disabled":""}>WhatsApp</button>
+  </div></div>
+ </article>`).join("");
+ updateCartCount();
+}
+function addCart(id){let p=products.find(x=>x.id===id);if(!p||p.stock<=0)return;let c=cart.find(x=>x.id===id);if(c)c.qty=Math.min(c.qty+1,p.stock);else cart.push({id,qty:1});save();updateCartCount();openCart()}
+function updateCartCount(){document.getElementById("cartCount").textContent=cart.reduce((a,x)=>a+x.qty,0)}
+function openCart(){document.getElementById("cartPanel").classList.add("open");renderCart()}
+function closeCart(){document.getElementById("cartPanel").classList.remove("open")}
+function renderCart(){
+ let total=0;
+ document.getElementById("cartItems").innerHTML=cart.length?cart.map(c=>{let p=products.find(x=>x.id===c.id);if(!p)return "";total+=p.price*c.qty;return `<div class="cartItem"><b>${p.name}</b><br><small>Rs. ${money(p.price)} × ${c.qty}</small><div class="qty"><button onclick="changeQty(${p.id},-1)">−</button><span>${c.qty}</span><button onclick="changeQty(${p.id},1)">+</button><button class="danger" onclick="removeCart(${p.id})">Remove</button></div></div>`}).join(""):"<p style='color:#93a4b8'>Your cart is empty.</p>";
+ document.getElementById("cartTotal").textContent=money(total);
+}
+function changeQty(id,d){let c=cart.find(x=>x.id===id),p=products.find(x=>x.id===id);if(!c)return;c.qty+=d;if(c.qty<=0)cart=cart.filter(x=>x.id!==id);else c.qty=Math.min(c.qty,p.stock);save();renderCart();updateCartCount()}
+function removeCart(id){cart=cart.filter(x=>x.id!==id);save();renderCart();updateCartCount()}
+function orderOne(id){let p=products.find(x=>x.id===id);let text=`Assalam o Alaikum, I want to order:%0A%0A${encodeURIComponent(p.name)}%0APrice: Rs. ${p.price}%0A%0AFrom Prime Mobile Store.`;window.open(`https://wa.me/${WA}?text=${text}`,"_blank")}
+function checkoutWhatsApp(){
+ if(!cart.length)return alert("Cart is empty.");
+ let lines=cart.map(c=>{let p=products.find(x=>x.id===c.id);return `${p.name} x ${c.qty} = Rs. ${p.price*c.qty}`}).join("%0A");
+ let total=cart.reduce((a,c)=>{let p=products.find(x=>x.id===c.id);return a+p.price*c.qty},0);
+ let text=`Assalam o Alaikum, I want to order from Prime Mobile Store:%0A%0A${lines}%0A%0ATotal: Rs. ${total}%0A%0APlease confirm availability.`;
+ window.open(`https://wa.me/${WA}?text=${text}`,"_blank");
+}
+function adminLogin(){
+ let pass=prompt("Enter Admin Password:");
+ if(pass==="prime123"){document.getElementById("admin").style.display="block";document.getElementById("admin").scrollIntoView({behavior:"smooth"});renderAdmin()}
+ else if(pass!==null)alert("Wrong password.");
+}
+function addProduct(){
+ let name=pName.value.trim(),price=+pPrice.value,cat=pCat.value,img=pImg.value.trim(),desc=pDesc.value.trim(),stock=+pStock.value;
+ if(!name||!price||!img){alert("Name, price and image URL are required.");return}
+ products.push({id:Date.now(),name,cat,price,img,desc:desc||"Prime Mobile Store product",stock:Math.max(0,stock)});
+ save();renderProducts();renderAdmin();
+ [pName,pPrice,pImg,pDesc,pStock].forEach(x=>x.value="");
+}
+function renderAdmin(){
+ document.getElementById("adminList").innerHTML=products.map(p=>`<div class="adminRow"><span>${p.name}<br><small style="color:#8fa0b5">Rs. ${money(p.price)} · Stock ${p.stock}</small></span><button class="danger" onclick="deleteProduct(${p.id})">Delete</button></div>`).join("");
+}
+function deleteProduct(id){if(confirm("Delete this product?")){products=products.filter(p=>p.id!==id);cart=cart.filter(c=>c.id!==id);save();renderProducts();renderAdmin();}}
+renderProducts();
+</script>
+</body>
+</html>
